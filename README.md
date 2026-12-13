@@ -1,13 +1,12 @@
 # moles
 
-A self-contained [Typst](https://typst.app) theme for homework, reports and
-slides. One set of fonts, colours and sizes, three templates:
+A self-contained [Typst](https://typst.app) theme for homework and reports. One
+set of fonts, colours and sizes, two templates:
 
 | Template | For | Layout |
 | --- | --- | --- |
 | `homework` | assignments | A4, compact title block |
 | `project` | reports | A4, title page and table of contents |
-| `presentation` | slide decks | 16:9, title slide, `#slide(title: ..)[..]` |
 
 Plus `#problem`, `#solution`, `#note` and `#proof` blocks, and code blocks
 highlighted with VS Code's Light/Dark Modern themes.
@@ -51,9 +50,8 @@ typst compile hw1.typ
 ```
 
 [`examples/`](examples/) has a full demo of each template: a
-[homework](examples/homework.typ), a [project report](examples/project.typ) and
-a [slide deck](examples/presentation.typ). Build all three with `make examples`
-after installing.
+[homework](examples/homework.typ) and a [project report](examples/project.typ).
+Build both with `make examples` after installing.
 
 Importing [`template.typ`](template.typ) by path works too, if you would rather
 vendor the theme into a project than install it.
@@ -72,17 +70,13 @@ document, wrap the templates in a file of your own and import that instead:
 
 #let homework = homework.with(author: "Your Name", email: "you@example.edu")
 #let project = project.with(author: "Your Name", email: "you@example.edu")
-#let presentation = presentation.with(presenter: "Your Name")
 ```
 
 ## Options
 
-All templates take `title`, `subtitle`, `course`, `font-size` (11pt; everything
-else scales from it), `code-theme` (`"light"` or `"dark"`) and `show-solutions`.
-
-- `homework` / `project`: `author`, `email`, `toc`.
-- `presentation`: `presenter`, `affiliation`, `email`, `date`, `logos`,
-  `logo-height`, `title-slide`.
+Both templates take `title`, `subtitle`, `course`, `author`, `email`, `toc`,
+`font-size` (11pt; everything else scales from it), `code-theme` (`"light"` or
+`"dark"`) and `show-solutions`.
 
 Two things can be set from the command line:
 
