@@ -2,6 +2,6 @@
 name = "moles"
 version = "0.1.0"
 entrypoint = "template.typ"
-description = "A theme for homework and reports."
+description = "A quiet, paper-like Typst theme for homework and reports: auto-numbered problems, hideable solutions, VS Code-highlighted code blocks, and one file of design tokens to restyle everything."
 license = "MIT"
 exclude = ["starter.typ.in", "themes/vscode-to-tmtheme.py", "examples", "logo", "Makefile"]
