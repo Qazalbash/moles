@@ -105,7 +105,6 @@
 #let link-url = scarlet
 #let link-internal = cobalt
 
-#let accent = teal
 #let muted = saphire_blue
 
 #let rule-color = amber
