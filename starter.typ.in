@@ -1,0 +1,26 @@
+// Adjust the path to wherever the theme lives in your project.
+#import "/lib/template.typ": *
+
+#show: homework.with(
+  title: "@TITLE@",
+  course: "@COURSE@",
+  author: "@AUTHOR@",
+  // email: "you@example.edu", // shown beside the name in the header
+  // subtitle: "Optional line under the title",
+  // toc: true,               // add a table of contents
+  // code-theme: "dark",      // VS Code Dark Modern for code blocks; "light" by default
+  // show-solutions: false,   // or build once with `make SOLUTIONS=false`
+)
+
+// Blocks: #problem, #solution, #note, #proof. Problems number themselves, so
+// inserting one renumbers the rest; label a problem to refer back to it:
+//
+//   #problem[...] <p1>   ...then   @p1
+
+#problem[
+  State the problem.
+]
+
+#solution[
+  Work it out.
+]
