@@ -63,8 +63,8 @@ Build both with `make examples` after installing.
 Importing [`template.typ`](template.typ) by path works too, if you would rather
 vendor the theme into a project than install it.
 
-[`starter.typ.in`](starter.typ.in) is a skeleton with `@TITLE@`, `@COURSE@` and
-`@AUTHOR@` placeholders, for a scaffolding script to fill in.
+[`starter.typ.in`](starter.typ.in) is a skeleton with `@TITLE@`, `@COURSE@`,
+`@AUTHOR@` and `@EMAIL@` placeholders, for a scaffolding script to fill in.
 
 ## Setting your identity once
 

@@ -4,7 +4,7 @@
   title: "@TITLE@",
   course: "@COURSE@",
   author: "@AUTHOR@",
-  // email: "you@example.edu", // shown beside the name in the header
+  email: "@EMAIL@", // shown beside the name in the header; `none` drops it
   // subtitle: "Optional line under the title",
   // toc: true,               // add a table of contents
   // code-theme: "dark",      // VS Code Dark Modern for code blocks; "light" by default
