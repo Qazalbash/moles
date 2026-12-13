@@ -95,7 +95,7 @@
 #let teal = rgb("#00857a") // 4.5:1
 #let amber = rgb("#e07a00") // marks only
 #let magenta = rgb("#d6006f") // 5.1:1
-#let saphire_blue = rgb("#1d1e33")
+#let sapphire_blue = rgb("#1d1e33")
 
 // -- Roles ------------------------------------------------------------------
 //
@@ -105,7 +105,7 @@
 #let link-url = scarlet
 #let link-internal = cobalt
 
-#let muted = saphire_blue
+#let muted = sapphire_blue
 
 #let rule-color = amber
 
