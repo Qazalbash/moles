@@ -1,4 +1,9 @@
-<p align="center"><img src="logo/logo.svg" alt="moles" width="360"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/logo-dark.svg">
+    <img src="logo/logo.svg" alt="moles" width="360">
+  </picture>
+</p>
 
 # moles
 
@@ -101,7 +106,8 @@ JSON themes by [`themes/vscode-to-tmtheme.py`](themes/vscode-to-tmtheme.py);
 its header says how to regenerate them or add another.
 
 The logo is drawn in Typst too, from the same palette: see
-[`logo/logo.typ`](logo/logo.typ). `make logo` rebuilds the SVG, PDF and PNG.
+[`logo/logo.typ`](logo/logo.typ). `make logo` rebuilds the SVG, PDF and PNG, each in
+a light and a dark-background version.
 
 ## License
 
