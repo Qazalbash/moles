@@ -1,6 +1,6 @@
 // Document templates: homework, project and presentation.
 //
-//   #import "/lib/template.typ": *
+//   #import "@local/moles:0.1.0": *
 //   #show: homework.with(
 //     title: "Homework 1",
 //     course: "Course Name",
@@ -10,13 +10,9 @@
 // Every template takes `font-size` (11pt by default) and derives the rest of
 // its type from it, the way `\documentclass[11pt]` does.
 //
-// The import path is whatever leads to this file. With the theme checked out
-// as `lib/` at the top of a project, compiling with
-//
-//   typst compile --root . course/hw1/hw1.typ
-//
-// makes `/lib/template.typ` resolve from any depth in the tree instead of
-// needing `../../lib`. Nothing in the theme itself depends on where it lives.
+// That import works from any project once the theme is installed as a local
+// package (see the README). Nothing in the theme depends on where it lives, so
+// importing this file by path works just as well.
 
 #import "theme.typ": *
 

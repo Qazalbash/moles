@@ -12,18 +12,27 @@ slides. One set of fonts, colours and sizes, three templates:
 Plus `#problem`, `#solution`, `#note` and `#proof` blocks, and code blocks
 highlighted with VS Code's Light/Dark Modern themes.
 
-## Use
+## Install
 
-Put the theme anywhere in your project, for example as a submodule at `lib/`:
+This is a local Typst package: link a checkout into Typst's local package
+directory, under `moles/<version>`. On Linux:
 
 ```bash
-git submodule add <url-of-this-repo> lib
+make install
 ```
 
-Then, in a document:
+That symlinks this folder to `~/.local/share/typst/packages/local/moles/0.1.0`
+(honouring `XDG_DATA_HOME`), so `git pull` is all an update takes. On macOS the
+directory is `~/Library/Application Support/typst/packages/local`, on Windows
+`%APPDATA%\typst\packages\local`; pass it as `make install PACKAGES=...`.
+`make uninstall` removes the link.
+
+## Use
+
+In any document, anywhere on the machine:
 
 ```typst
-#import "/lib/template.typ": *
+#import "@local/moles:0.1.0": *
 
 #show: homework.with(
   title: "Homework 1",
@@ -38,12 +47,11 @@ Then, in a document:
 ```
 
 ```bash
-typst compile --root . course/hw1/hw1.typ
+typst compile hw1.typ
 ```
 
-`--root .` is what lets `/lib/...` resolve from any depth of your tree. The
-theme itself does not care where it lives: a relative import
-(`#import "../lib/template.typ": *`) works just as well.
+Importing [`template.typ`](template.typ) by path works too, if you would rather
+vendor the theme into a project than install it.
 
 [`starter.typ.in`](starter.typ.in) is a skeleton with `@TITLE@`, `@COURSE@` and
 `@AUTHOR@` placeholders, for a scaffolding script to fill in.
@@ -55,7 +63,7 @@ document, wrap the templates in a file of your own and import that instead:
 
 ```typst
 // me.typ
-#import "/lib/template.typ": *
+#import "@local/moles:0.1.0": *
 
 #let homework = homework.with(author: "Your Name", email: "you@example.edu")
 #let project = project.with(author: "Your Name", email: "you@example.edu")

@@ -1,5 +1,4 @@
-// Adjust the path to wherever the theme lives in your project.
-#import "/lib/template.typ": *
+#import "@local/moles:0.1.0": *
 
 #show: homework.with(
   title: "@TITLE@",
