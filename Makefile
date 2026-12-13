@@ -9,6 +9,7 @@ EXAMPLES := $(patsubst %.typ,%.pdf,$(wildcard examples/*.typ))
 SOURCES  := $(wildcard *.typ themes/*.tmTheme)
 
 LOGOS    := logo/logo.svg logo/logo.pdf logo/logo.png
+DARKS    := $(patsubst logo/logo.%,logo/logo-dark.%,$(LOGOS))
 
 .PHONY: install uninstall examples logo clean
 
@@ -26,10 +27,13 @@ examples/%.pdf: examples/%.typ $(SOURCES)
 	typst compile --input build-time=$(shell date +%Y%m%d%H%M%S) $< $@
 
 # The logo imports ../theme.typ, hence the root. The outputs are committed.
-logo: $(LOGOS)
+logo: $(LOGOS) $(DARKS)
 
 $(LOGOS): logo/logo.%: logo/logo.typ theme.typ
 	typst compile --root . --ppi 300 $< $@
+
+$(DARKS): logo/logo-dark.%: logo/logo.typ theme.typ
+	typst compile --root . --ppi 300 --input mode=dark $< $@
 
 clean:
 	rm -f $(EXAMPLES)
