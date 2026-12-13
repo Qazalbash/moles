@@ -50,6 +50,11 @@ In any document, anywhere on the machine:
 typst compile hw1.typ
 ```
 
+[`examples/`](examples/) has a full demo of each template: a
+[homework](examples/homework.typ), a [project report](examples/project.typ) and
+a [slide deck](examples/presentation.typ). Build all three with `make examples`
+after installing.
+
 Importing [`template.typ`](template.typ) by path works too, if you would rather
 vendor the theme into a project than install it.
 

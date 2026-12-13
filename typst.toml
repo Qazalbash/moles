@@ -4,4 +4,4 @@ version = "0.1.0"
 entrypoint = "template.typ"
 description = "A theme for homework, reports and slides."
 license = "MIT"
-exclude = ["starter.typ.in", "themes/vscode-to-tmtheme.py"]
+exclude = ["starter.typ.in", "themes/vscode-to-tmtheme.py", "examples", "Makefile"]
