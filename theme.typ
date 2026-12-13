@@ -1,7 +1,7 @@
 // Design tokens shared by every document built on this theme.
 //
 // This is the single place to retune the look: change a value here and every
-// homework, project and deck picks it up on the next build.
+// homework and project picks it up on the next build.
 // `template.typ` reads from this file and hardcodes nothing itself.
 
 // -- Identity ---------------------------------------------------------------
@@ -185,56 +185,3 @@
 // a figure still looks like it belongs to the page around it.
 
 #let series = (cobalt, scarlet, teal, amber, violet, magenta)
-
-// -- Slides -----------------------------------------------------------------
-//
-// Same families and same palette as everything else, but on 16:9 landscape
-// paper rather than the documents' A4, because that is the shape of every
-// projector and screen a deck is shown on -- A4 turned on its side is 1.41:1
-// and would letterbox with a band down each edge. Typst's "presentation-16-9"
-// is 297mm x 167.06mm: exactly 16:9, and the same 297mm width as A4 landscape,
-// so the magnification below is unchanged.
-//
-// A deck takes the same `font-size` as a document -- 11pt by default -- and
-// magnifies it, because a slide is read from across a room rather than at arm's
-// length. The magnification is the ratio of the two frame widths (297mm here
-// against beamer's 160mm), so 11pt lands on the page at 20.4pt and projects at
-// the apparent size of 11pt beamer text.
-
-#let slide-paper = "presentation-16-9"
-// Vertical margins are tighter than the horizontal ones: 16:9 is a short page,
-// and 2cm top and bottom would spend a fifth of its height on white.
-#let slide-margin = (x: 2.5cm, y: 1.5cm)
-
-#let slide-magnification = 297 / 160
-
-// Multiples of the magnified body rather than of the base, so each reads as the
-// size it produces on a default deck: `16 / 20` is "16pt where the body sets at
-// 20pt". Logo height and gutter are deliberately not here -- they are geometry
-// on the page, not type, and do not follow the text size.
-#let slide-sizes(base) = {
-  let body = slide-magnification * base
-  (
-    body: body,
-    mono: 16 / 20 * body,
-    mono-block: 15 / 20 * body,
-    caption: 15 / 20 * body,
-    footer: 11 / 20 * body,
-    heading: 26 / 20 * body, // a slide's own title
-    subheading: 22 / 20 * body,
-    title: 34 / 20 * body, // the deck title, on the title slide
-    subtitle: 20 / 20 * body,
-    course: 13 / 20 * body,
-    affiliation: 15 / 20 * body,
-    email: 14 / 20 * body,
-    date: 14 / 20 * body,
-    stamp: 10 / 20 * body, // the build stamp under the title block
-  )
-}
-
-// Rather than the body's 0.65em: bullets set this large need the extra air, and
-// a slide is short enough that the looser leading costs no page.
-#let slide-leading = 0.8em
-
-#let slide-logo-height = 1.5cm
-#let slide-logo-gap = 1.4cm
