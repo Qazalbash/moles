@@ -8,7 +8,9 @@ TARGET   := $(PACKAGES)/moles/$(VERSION)
 EXAMPLES := $(patsubst %.typ,%.pdf,$(wildcard examples/*.typ))
 SOURCES  := $(wildcard *.typ themes/*.tmTheme)
 
-.PHONY: install uninstall examples clean
+LOGOS    := logo/logo.svg logo/logo.pdf logo/logo.png
+
+.PHONY: install uninstall examples logo clean
 
 install:
 	mkdir -p "$(dir $(TARGET))"
@@ -22,6 +24,12 @@ examples: $(EXAMPLES)
 
 examples/%.pdf: examples/%.typ $(SOURCES)
 	typst compile --input build-time=$(shell date +%Y%m%d%H%M%S) $< $@
+
+# The logo imports ../theme.typ, hence the root. The outputs are committed.
+logo: $(LOGOS)
+
+$(LOGOS): logo/logo.%: logo/logo.typ theme.typ
+	typst compile --root . --ppi 300 $< $@
 
 clean:
 	rm -f $(EXAMPLES)

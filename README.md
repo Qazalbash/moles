@@ -1,3 +1,5 @@
+<p align="center"><img src="logo/logo.svg" alt="moles" width="360"></p>
+
 # moles
 
 A self-contained [Typst](https://typst.app) theme for homework and reports. One
@@ -97,6 +99,9 @@ Iosevka Term SS18 if installed, DejaVu Sans Mono otherwise.
 The code-block themes in [`themes/`](themes/) were converted from VS Code's
 JSON themes by [`themes/vscode-to-tmtheme.py`](themes/vscode-to-tmtheme.py);
 its header says how to regenerate them or add another.
+
+The logo is drawn in Typst too, from the same palette: see
+[`logo/logo.typ`](logo/logo.typ). `make logo` rebuilds the SVG, PDF and PNG.
 
 ## License
 
